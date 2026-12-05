@@ -2,6 +2,37 @@
 
 An intent-native payments-operations web application (**SNH-WD-05**). Users express goals in plain English (`Ctrl/Cmd+K`), and the platform constructs, validates, executes, verifies, and audits the shortest valid workflow directly against real application state.
 
+---
+
+## Live Demo
+
+> **Live App:** [`https://intentos.onrender.com`](https://intentos.onrender.com) *(replace with your deployed Render URL if different)*  
+> **Demo Recording:** _Add walkthrough video URL here_
+
+*(If hosted on Render's free tier, initial cold start may take ~30–50s while the instance wakes up.)*
+
+### Quick Links
+- **Overview (`/`):** Hero landing page explaining the pipeline
+- **Sign In (`/login`):** Email/password auth (plus 1-click demo login when `DEMO_MODE=true`)
+- **Console (`/console`):** Protected PayOps workspace (`Ctrl/Cmd+K` Intent Bar)
+- **Dev Console (`/dev`):** Action runner, chaos controls, and tamper testing (requires `ENABLE_DEV_ENDPOINTS=true`)
+
+### Demo Credentials
+| Role | Email | Password | Capabilities |
+|---|---|---|---|
+| **Analyst** | `analyst@webintentos.dev` | `Analyst@123` | View, filter, root-cause analysis, compare, generate/export reports (`retry_payment` & `issue_refund` blocked with `403`) |
+| **Admin** | `admin@webintentos.dev` | `Admin@123` | All Analyst capabilities + payment retries and confirmed idempotent refunds |
+
+### Prompts to Try in the Intent Bar (`Ctrl/Cmd+K`)
+1. `Find why today's failed payments over ₹5,000 failed and prepare a report` *(filter → root-cause → report)*
+2. `Refund transaction T-1042` *(as **Analyst**: triggers RBAC `DenialCard` + permitted alternative; as **Admin**: triggers high-risk `ConfirmModal`)*
+3. `Refund the Acme payment` *(triggers multi-candidate server clarification via `ClarifyCard`)*
+4. `Retry the failed payment T-2001` *(switch to **Admin**; enable `gateway_timeout` chaos in `/console?dev=1` to watch 2x backoff recovery)*
+
+---
+
+## App Pages
+
 - **Hero Overview (`/`)** — Platform summary, live workflow examples, and **Get Started** navigation.
 - **Authentication (`/login`)** — HS256 JWT access tokens, rotating HTTP-only refresh token cookies (`wi_refresh_token`), `scrypt` password hashing, and optional 1-click demo login when `DEMO_MODE=true`.
 - **PayOps Console (`/console`)** — Protected operator workspace with Intent Bar, 640-transaction dataset (`Asia/Kolkata`), root-cause analysis, side-by-side comparison, deterministic reports + CSV/JSON export, live Execution Panel, Confirmation Modal, and tamper-evident SHA-256 Audit Trail.
