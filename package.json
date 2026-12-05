@@ -1,0 +1,22 @@
+{
+  "name": "webintentos",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -n server,web -c blue,green \"pnpm --filter @webintentos/server dev\" \"pnpm --filter @webintentos/web dev\"",
+    "build": "pnpm --filter @webintentos/web build",
+    "start": "pnpm --filter @webintentos/server start",
+    "seed": "pnpm --filter @webintentos/server seed",
+    "typecheck": "pnpm -r typecheck",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.1",
+    "concurrently": "^9.1.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

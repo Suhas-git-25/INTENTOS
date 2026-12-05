@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.env
+data/
+*.db
+*.db-wal
+*.db-shm
+coverage/
+.DS_Store
+
+# Internal agent tooling, GSD workflow files, and design notes (kept local, excluded from repo push)
+.agent/
+.planning/
+AGENTS.md
+prompts/
+docs/

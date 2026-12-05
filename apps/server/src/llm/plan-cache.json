@@ -1,0 +1,398 @@
+{
+  "683dcd5e70dad1a8629ed5513fecc25c340f5fbb": {
+    "status": "ready",
+    "summary": "Analyze root causes of today's failed payments above ₹5,000 and prepare a report.",
+    "steps": [
+      {
+        "id": "s1",
+        "action": "filter_transactions",
+        "args": {
+          "status": "failed",
+          "dateRange": "today",
+          "minAmountPaise": 500000
+        },
+        "rationale": "Scope to today's failed payments over ₹5,000.",
+        "dependsOn": []
+      },
+      {
+        "id": "s2",
+        "action": "analyze_failure_cause",
+        "args": {
+          "transactionIds": {
+            "$ref": "steps.s1.result.transactionIds"
+          }
+        },
+        "rationale": "Group the failures by root cause.",
+        "dependsOn": [
+          "s1"
+        ]
+      },
+      {
+        "id": "s3",
+        "action": "generate_report",
+        "args": {
+          "period": "today",
+          "groupBy": "failure_code",
+          "filters": {
+            "status": "failed",
+            "minAmountPaise": 500000
+          }
+        },
+        "rationale": "Prepare the report requested.",
+        "dependsOn": [
+          "s2"
+        ]
+      }
+    ]
+  },
+  "86a0f328379d1bf10b982272fcf2d32e95f11e0b": {
+    "status": "ready",
+    "summary": "Refund the full amount of transaction T-1042.",
+    "steps": [
+      {
+        "id": "s1",
+        "action": "open_transaction",
+        "args": {
+          "id": "T-1042"
+        },
+        "rationale": "Show the payment being refunded.",
+        "dependsOn": []
+      },
+      {
+        "id": "s2",
+        "action": "issue_refund",
+        "args": {
+          "transactionId": "T-1042"
+        },
+        "rationale": "Issue the full refund.",
+        "dependsOn": [
+          "s1"
+        ]
+      }
+    ]
+  },
+  "f3f90395ecea1279918069e0855f12239580b95d": {
+    "status": "ready",
+    "summary": "Retry failed payment T-2001.",
+    "steps": [
+      {
+        "id": "s1",
+        "action": "open_transaction",
+        "args": {
+          "id": "T-2001"
+        },
+        "rationale": "Confirm it is failed and retryable.",
+        "dependsOn": []
+      },
+      {
+        "id": "s2",
+        "action": "retry_payment",
+        "args": {
+          "transactionId": "T-2001"
+        },
+        "rationale": "Retry the payment.",
+        "dependsOn": [
+          "s1"
+        ]
+      }
+    ]
+  },
+  "616edd01b25e689cf44fdc44493888d742267bde": {
+    "status": "needs_clarification",
+    "summary": "Refund a payment for Acme Retail.",
+    "steps": [],
+    "question": {
+      "text": "Which Acme Retail payment should be refunded?",
+      "options": [
+        {
+          "label": "T-1042 · ₹12,400",
+          "value": "T-1042"
+        },
+        {
+          "label": "T-1043 · ₹2,150",
+          "value": "T-1043"
+        },
+        {
+          "label": "T-1050 · ₹899",
+          "value": "T-1050"
+        }
+      ]
+    }
+  },
+  "3cf7a5262050c24a98fc2429466631670494c645": {
+    "status": "ready",
+    "summary": "Refund the full amount of transaction T-1042.",
+    "steps": [
+      {
+        "id": "s1",
+        "action": "open_transaction",
+        "args": {
+          "id": "T-1042"
+        },
+        "rationale": "Show the payment being refunded.",
+        "dependsOn": []
+      },
+      {
+        "id": "s2",
+        "action": "issue_refund",
+        "args": {
+          "transactionId": "T-1042"
+        },
+        "rationale": "Issue the full refund.",
+        "dependsOn": [
+          "s1"
+        ]
+      }
+    ]
+  },
+  "9b9398447bf9129fa206fef8685f52b0b20e31c4": {
+    "status": "ready",
+    "summary": "Refund the full amount of transaction T-1043.",
+    "steps": [
+      {
+        "id": "s1",
+        "action": "open_transaction",
+        "args": {
+          "id": "T-1043"
+        },
+        "rationale": "Show the payment being refunded.",
+        "dependsOn": []
+      },
+      {
+        "id": "s2",
+        "action": "issue_refund",
+        "args": {
+          "transactionId": "T-1043"
+        },
+        "rationale": "Issue the full refund.",
+        "dependsOn": [
+          "s1"
+        ]
+      }
+    ]
+  },
+  "f1fd240d3bef7da3c97adef932a521b0906b1982": {
+    "status": "ready",
+    "summary": "Refund the full amount of transaction T-1050.",
+    "steps": [
+      {
+        "id": "s1",
+        "action": "open_transaction",
+        "args": {
+          "id": "T-1050"
+        },
+        "rationale": "Show the payment being refunded.",
+        "dependsOn": []
+      },
+      {
+        "id": "s2",
+        "action": "issue_refund",
+        "args": {
+          "transactionId": "T-1050"
+        },
+        "rationale": "Issue the full refund.",
+        "dependsOn": [
+          "s1"
+        ]
+      }
+    ]
+  },
+  "fb8dbd6ea0fa2a8731edb77836822e22705aec27": {
+    "status": "ready",
+    "summary": "Analyze root causes of today's failed payments above ₹5,000 and prepare a report.",
+    "steps": [
+      {
+        "id": "s1",
+        "action": "filter_transactions",
+        "args": {
+          "status": "failed",
+          "dateRange": "today",
+          "minAmountPaise": 500000
+        },
+        "rationale": "Scope to today's failed payments over ₹5,000.",
+        "dependsOn": []
+      },
+      {
+        "id": "s2",
+        "action": "analyze_failure_cause",
+        "args": {
+          "transactionIds": {
+            "$ref": "steps.s1.result.transactionIds"
+          }
+        },
+        "rationale": "Group the failures by root cause.",
+        "dependsOn": [
+          "s1"
+        ]
+      },
+      {
+        "id": "s3",
+        "action": "generate_report",
+        "args": {
+          "period": "today",
+          "groupBy": "failure_code",
+          "filters": {
+            "status": "failed",
+            "minAmountPaise": 500000
+          }
+        },
+        "rationale": "Prepare the report requested.",
+        "dependsOn": [
+          "s2"
+        ]
+      }
+    ]
+  },
+  "554cb473026c452dc2620f510fd0910b98a30b08": {
+    "status": "ready",
+    "summary": "Refund the full amount of transaction T-1042.",
+    "steps": [
+      {
+        "id": "s1",
+        "action": "open_transaction",
+        "args": {
+          "id": "T-1042"
+        },
+        "rationale": "Show the payment being refunded.",
+        "dependsOn": []
+      },
+      {
+        "id": "s2",
+        "action": "issue_refund",
+        "args": {
+          "transactionId": "T-1042"
+        },
+        "rationale": "Issue the full refund.",
+        "dependsOn": [
+          "s1"
+        ]
+      }
+    ]
+  },
+  "93bb07807ea2ce97088c5e5294d7cc87cdd54247": {
+    "status": "ready",
+    "summary": "Retry failed payment T-2001.",
+    "steps": [
+      {
+        "id": "s1",
+        "action": "open_transaction",
+        "args": {
+          "id": "T-2001"
+        },
+        "rationale": "Confirm it is failed and retryable.",
+        "dependsOn": []
+      },
+      {
+        "id": "s2",
+        "action": "retry_payment",
+        "args": {
+          "transactionId": "T-2001"
+        },
+        "rationale": "Retry the payment.",
+        "dependsOn": [
+          "s1"
+        ]
+      }
+    ]
+  },
+  "b9015969f21478290525acc2da35dc8d89ed8a8e": {
+    "status": "needs_clarification",
+    "summary": "Refund a payment for Acme Retail.",
+    "steps": [],
+    "question": {
+      "text": "Which Acme Retail payment should be refunded?",
+      "options": [
+        {
+          "label": "T-1042 · ₹12,400",
+          "value": "T-1042"
+        },
+        {
+          "label": "T-1043 · ₹2,150",
+          "value": "T-1043"
+        },
+        {
+          "label": "T-1050 · ₹899",
+          "value": "T-1050"
+        }
+      ]
+    }
+  },
+  "9310fab839d63d9059cbac3f00478d97a43735ba": {
+    "status": "ready",
+    "summary": "Refund the full amount of transaction T-1042.",
+    "steps": [
+      {
+        "id": "s1",
+        "action": "open_transaction",
+        "args": {
+          "id": "T-1042"
+        },
+        "rationale": "Show the payment being refunded.",
+        "dependsOn": []
+      },
+      {
+        "id": "s2",
+        "action": "issue_refund",
+        "args": {
+          "transactionId": "T-1042"
+        },
+        "rationale": "Issue the full refund.",
+        "dependsOn": [
+          "s1"
+        ]
+      }
+    ]
+  },
+  "a8a4ecaa930855fc63e9bfc6bf90fd602416e1bd": {
+    "status": "ready",
+    "summary": "Refund the full amount of transaction T-1043.",
+    "steps": [
+      {
+        "id": "s1",
+        "action": "open_transaction",
+        "args": {
+          "id": "T-1043"
+        },
+        "rationale": "Show the payment being refunded.",
+        "dependsOn": []
+      },
+      {
+        "id": "s2",
+        "action": "issue_refund",
+        "args": {
+          "transactionId": "T-1043"
+        },
+        "rationale": "Issue the full refund.",
+        "dependsOn": [
+          "s1"
+        ]
+      }
+    ]
+  },
+  "2d091c7109c8ca8aeaf6da60e8c493e86c9d2451": {
+    "status": "ready",
+    "summary": "Refund the full amount of transaction T-1050.",
+    "steps": [
+      {
+        "id": "s1",
+        "action": "open_transaction",
+        "args": {
+          "id": "T-1050"
+        },
+        "rationale": "Show the payment being refunded.",
+        "dependsOn": []
+      },
+      {
+        "id": "s2",
+        "action": "issue_refund",
+        "args": {
+          "transactionId": "T-1050"
+        },
+        "rationale": "Issue the full refund.",
+        "dependsOn": [
+          "s1"
+        ]
+      }
+    ]
+  }
+}
