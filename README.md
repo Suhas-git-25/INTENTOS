@@ -142,11 +142,10 @@ NODE_ENV=production pnpm start
    ```bash
    pnpm install --frozen-lockfile && pnpm build
    ```
-4. **Start Command** *(or run `pnpm seed` once as a pre-deploy / release command so restarts don't wipe live changes)*:
+4. **Start Command** (on a fresh empty DB, server startup auto-seeds initial users & 640 transactions automatically, or you can run `pnpm seed` explicitly anytime to reset):
    ```bash
-   sh -c "if [ ! -f \"$DB_PATH\" ]; then pnpm seed; fi && NODE_ENV=production pnpm start"
+   NODE_ENV=production pnpm start
    ```
-   *(If `DB_PATH` isn't set explicitly on first boot, replace `\"$DB_PATH\"` with `./data/app.db`.)*
 5. **Health Check Path:** `/api/health` (returns `{ "ok": true, "now": "...", "businessTz": "Asia/Kolkata", "demoMode": ... }`).
 6. **Environment Variables:** Set `NODE_ENV=production`, `JWT_SECRET=<32+-char-random-hex>`, `DEMO_MODE=false` (with `GEMINI_API_KEY` + `GEMINI_MODEL`), and `ENABLE_DEV_ENDPOINTS=false`.
 

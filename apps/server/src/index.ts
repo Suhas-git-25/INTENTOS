@@ -2,6 +2,7 @@ import { AppException, createAppError } from '@webintentos/shared';
 import Fastify, { type FastifyInstance } from 'fastify';
 import { loadConfig, type AppConfig } from './config.js';
 import { openDatabase, type Db } from './db/client.js';
+import { seedDatabase } from './db/seed.js';
 import { GeminiLlmProvider } from './llm/gemini.js';
 import type { LlmProvider } from './llm/provider.js';
 import { registerAnalysisRoutes } from './routes/analysis.js';
@@ -102,7 +103,14 @@ const isEntry =
 
 if (isEntry && process.argv[1]?.includes('index')) {
   const config = loadConfig();
-  const { app } = buildServer(config);
+  const { app, db, clock } = buildServer(config);
+  const userCount = (db.prepare('SELECT COUNT(*) AS cnt FROM users').get() as { cnt: number }).cnt;
+  const txnCount = (db.prepare('SELECT COUNT(*) AS cnt FROM transactions').get() as { cnt: number }).cnt;
+  if (userCount === 0 || txnCount === 0) {
+    const seeded = seedDatabase(db, config.businessTz);
+    clock.refreshAnchor();
+    app.log.info(seeded, 'Auto-seeded empty database on startup');
+  }
   app
     .listen({ port: config.port, host: config.host })
     .then(() => {
