@@ -6,11 +6,7 @@ An intent-native payments-operations web application (**SNH-WD-05**). Users expr
 
 ## Live Demo
 
-> **Live App:** [`https://intentos.onrender.com`][https://intentos.onrender.com](https://intentos-u9vl.onrender.com) *(replace with your deployed Render URL if different)*  
-> **Demo Recording:** _Add walkthrough video URL here_
-
-*(If hosted on Render's free tier, initial cold start may take ~30–50s while the instance wakes up.)*
-
+> **Live App:** [`https://intentos.onrender.com`][https://intentos.onrender.com](https://intentos-u9vl.onrender.com) 
 ### Quick Links
 - **Overview (`/`):** Hero landing page explaining the pipeline
 - **Sign In (`/login`):** Email/password auth (plus 1-click demo login when `DEMO_MODE=true`)
