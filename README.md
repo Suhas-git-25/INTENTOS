@@ -44,7 +44,7 @@ flowchart LR
 ## Local Development Quickstart
 
 ### Prerequisites
-- **Node.js** `>= 20` (tested with Node 22)
+- **Node.js** `22.x` LTS (pinned via `.node-version` for native `better-sqlite3` compatibility)
 - **pnpm** `>= 9` (`corepack enable` or `npm install -g pnpm`)
 
 ### Setup & Run
